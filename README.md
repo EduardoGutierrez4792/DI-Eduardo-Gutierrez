@@ -13,4 +13,9 @@
   Subo los bocetos de la posible aplicacion
 
 ### Hito 1
-- Pendiente.
+- Hecho la pagina de inicio de sesion.
+- Hecho la pagina principal
+- Hecho alinear cada cosa
+
+### Hito 2
+- Comienzo a añadir el menu y los menuitems

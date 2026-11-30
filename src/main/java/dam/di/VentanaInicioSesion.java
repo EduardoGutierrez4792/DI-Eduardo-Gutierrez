@@ -50,6 +50,8 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setText("Iniciar sesion");
         lbTitulo.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 10, 5, 10));
+        lbTitulo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lbTitulo.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         getContentPane().add(lbTitulo, java.awt.BorderLayout.NORTH);
 
         pnlDatos.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 30, 10, 30));
@@ -70,10 +72,12 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
 
         getContentPane().add(pnlDatos, java.awt.BorderLayout.CENTER);
 
+        btnEntrar.setBackground(new java.awt.Color(51, 153, 0));
         btnEntrar.setText("Siguiente");
         btnEntrar.addActionListener(this::btnEntrarActionPerformed);
         pnlBotones.add(btnEntrar);
 
+        btnSalir.setBackground(new java.awt.Color(153, 0, 0));
         btnSalir.setText("Salir");
         btnSalir.addActionListener(this::btnSalirActionPerformed);
         pnlBotones.add(btnSalir);

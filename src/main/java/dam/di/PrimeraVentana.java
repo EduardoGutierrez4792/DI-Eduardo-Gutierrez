@@ -36,6 +36,14 @@ public class PrimeraVentana extends javax.swing.JFrame {
         pnlBotones = new javax.swing.JPanel();
         btnCerrarSesion = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
+        mnbPrincipal = new javax.swing.JMenuBar();
+        mnuArchivo = new javax.swing.JMenu();
+        mniCerrarSesion = new javax.swing.JMenuItem();
+        mniSalir = new javax.swing.JMenuItem();
+        mnuSuscripciones = new javax.swing.JMenu();
+        jMenuItem2 = new javax.swing.JMenuItem();
+        mnuAyuda = new javax.swing.JMenu();
+        jMenuItem3 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Primera ventana");
@@ -66,6 +74,36 @@ public class PrimeraVentana extends javax.swing.JFrame {
 
         getContentPane().add(pnlBotones, java.awt.BorderLayout.SOUTH);
 
+        mnuArchivo.setMnemonic('A');
+        mnuArchivo.setText("Archivo");
+
+        mniCerrarSesion.setText("Cerrar sesion");
+        mniCerrarSesion.addActionListener(this::mniCerrarSesionActionPerformed);
+        mnuArchivo.add(mniCerrarSesion);
+
+        mniSalir.setText("Salir");
+        mnuArchivo.add(mniSalir);
+
+        mnbPrincipal.add(mnuArchivo);
+
+        mnuSuscripciones.setMnemonic('S');
+        mnuSuscripciones.setText("Suscripciones");
+
+        jMenuItem2.setText("jMenuItem2");
+        mnuSuscripciones.add(jMenuItem2);
+
+        mnbPrincipal.add(mnuSuscripciones);
+
+        mnuAyuda.setMnemonic('Y');
+        mnuAyuda.setText("Ayuda");
+
+        jMenuItem3.setText("jMenuItem3");
+        mnuAyuda.add(jMenuItem3);
+
+        mnbPrincipal.add(mnuAyuda);
+
+        setJMenuBar(mnbPrincipal);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -79,6 +117,10 @@ public class PrimeraVentana extends javax.swing.JFrame {
         // TODO add your handling code here:
         System.exit(0);
     }//GEN-LAST:event_btnSalirActionPerformed
+
+    private void mniCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCerrarSesionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mniCerrarSesionActionPerformed
 
     /**
      * @param args the command line arguments
@@ -108,8 +150,16 @@ public class PrimeraVentana extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCerrarSesion;
     private javax.swing.JButton btnSalir;
+    private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JLabel lblHito2;
     private javax.swing.JLabel lblNombre;
+    private javax.swing.JMenuBar mnbPrincipal;
+    private javax.swing.JMenuItem mniCerrarSesion;
+    private javax.swing.JMenuItem mniSalir;
+    private javax.swing.JMenu mnuArchivo;
+    private javax.swing.JMenu mnuAyuda;
+    private javax.swing.JMenu mnuSuscripciones;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlContenido;
     // End of variables declaration//GEN-END:variables
