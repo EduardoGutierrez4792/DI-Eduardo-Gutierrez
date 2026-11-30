@@ -4,13 +4,14 @@
  */
 package dam.di;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author probr
  */
 public class PrimeraVentana extends javax.swing.JFrame {
-    private int clicks = 0;
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PrimeraVentana.class.getName());
 
     /**
@@ -41,9 +42,10 @@ public class PrimeraVentana extends javax.swing.JFrame {
         mniCerrarSesion = new javax.swing.JMenuItem();
         mniSalir = new javax.swing.JMenuItem();
         mnuSuscripciones = new javax.swing.JMenu();
-        jMenuItem2 = new javax.swing.JMenuItem();
-        mnuAyuda = new javax.swing.JMenu();
-        jMenuItem3 = new javax.swing.JMenuItem();
+        mniNuevo = new javax.swing.JMenuItem();
+        mniListado = new javax.swing.JMenuItem();
+        mnbAyuda = new javax.swing.JMenu();
+        mniAcercaDe = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Primera ventana");
@@ -81,7 +83,9 @@ public class PrimeraVentana extends javax.swing.JFrame {
         mniCerrarSesion.addActionListener(this::mniCerrarSesionActionPerformed);
         mnuArchivo.add(mniCerrarSesion);
 
+        mniSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniSalir.setText("Salir");
+        mniSalir.addActionListener(this::mniSalirActionPerformed);
         mnuArchivo.add(mniSalir);
 
         mnbPrincipal.add(mnuArchivo);
@@ -89,23 +93,41 @@ public class PrimeraVentana extends javax.swing.JFrame {
         mnuSuscripciones.setMnemonic('S');
         mnuSuscripciones.setText("Suscripciones");
 
-        jMenuItem2.setText("jMenuItem2");
-        mnuSuscripciones.add(jMenuItem2);
+        mniNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniNuevo.setText("Nuevo...");
+        mniNuevo.addActionListener(this::mniNuevoActionPerformed);
+        mnuSuscripciones.add(mniNuevo);
+
+        mniListado.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniListado.setText("Listado");
+        mniListado.addActionListener(this::mniListadoActionPerformed);
+        mnuSuscripciones.add(mniListado);
 
         mnbPrincipal.add(mnuSuscripciones);
 
-        mnuAyuda.setMnemonic('Y');
-        mnuAyuda.setText("Ayuda");
+        mnbAyuda.setMnemonic('Y');
+        mnbAyuda.setText("Ayuda");
 
-        jMenuItem3.setText("jMenuItem3");
-        mnuAyuda.add(jMenuItem3);
+        mniAcercaDe.setText("Acerca de");
+        mniAcercaDe.addActionListener(this::mniAcercaDeActionPerformed);
+        mnbAyuda.add(mniAcercaDe);
 
-        mnbPrincipal.add(mnuAyuda);
+        mnbPrincipal.add(mnbAyuda);
 
         setJMenuBar(mnbPrincipal);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void confirmarSalida() {
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Seguro que quieres salir de Nexus?",
+                "Salir", JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE);
+        if (respuesta == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+    }
 
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
         // TODO add your handling code here:
@@ -120,7 +142,34 @@ public class PrimeraVentana extends javax.swing.JFrame {
 
     private void mniCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCerrarSesionActionPerformed
         // TODO add your handling code here:
+        new VentanaInicioSesion().setVisible(true);
+        dispose();
     }//GEN-LAST:event_mniCerrarSesionActionPerformed
+
+    private void mniSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSalirActionPerformed
+        // TODO add your handling code here:
+        confirmarSalida();
+    }//GEN-LAST:event_mniSalirActionPerformed
+
+    private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
+        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this, "Disponible mas adelante");
+    }//GEN-LAST:event_mniNuevoActionPerformed
+
+    private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
+        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this, "Disponible mas adelante");
+
+    }//GEN-LAST:event_mniListadoActionPerformed
+
+    private void mniAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAcercaDeActionPerformed
+        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this,
+        "Nexus\nVersión 0.2 (Hito 2)\n\n"
+        + "Hecho por Eduardo Gutiérrez\n2.º DAM · Desarrollo de Interfaces",
+        "Acerca de Nexus",
+        JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_mniAcercaDeActionPerformed
 
     /**
      * @param args the command line arguments
@@ -150,15 +199,16 @@ public class PrimeraVentana extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCerrarSesion;
     private javax.swing.JButton btnSalir;
-    private javax.swing.JMenuItem jMenuItem2;
-    private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JLabel lblHito2;
     private javax.swing.JLabel lblNombre;
+    private javax.swing.JMenu mnbAyuda;
     private javax.swing.JMenuBar mnbPrincipal;
+    private javax.swing.JMenuItem mniAcercaDe;
     private javax.swing.JMenuItem mniCerrarSesion;
+    private javax.swing.JMenuItem mniListado;
+    private javax.swing.JMenuItem mniNuevo;
     private javax.swing.JMenuItem mniSalir;
     private javax.swing.JMenu mnuArchivo;
-    private javax.swing.JMenu mnuAyuda;
     private javax.swing.JMenu mnuSuscripciones;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlContenido;

@@ -34,8 +34,8 @@ Las fotos de tus bocetos, en la carpeta `bocetos/` con estos nombres (`.jpg` o `
 ### Ventana principal
 
 - **Menús y sus opciones:**
-  - Archivo: Nueva suscripción · Cerrar sesión · Salir
-  - Editar: Editar suscripción · Eliminar suscripción
+  - Archivo: Cerrar sesión · Salir
+  - Suscripciones: Nuevo… · Listado
   - Ayuda: Acerca de
 
 - **Columnas de la tabla:** 
