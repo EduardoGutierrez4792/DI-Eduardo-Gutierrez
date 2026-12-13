@@ -31,6 +31,10 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
 
         pnlCentro = new javax.swing.JPanel();
         pnlUsuario = new javax.swing.JPanel();
+        lblUsuario = new javax.swing.JLabel();
+        txtUsuario = new javax.swing.JTextField();
+        lblEdad = new javax.swing.JLabel();
+        spnEdad = new javax.swing.JSpinner();
         pnlSuscripcion = new javax.swing.JPanel();
         lblObligatorio = new javax.swing.JLabel();
         pnlBotones = new javax.swing.JPanel();
@@ -43,6 +47,17 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
 
         pnlUsuario.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos del usuario"));
         pnlUsuario.setLayout(new java.awt.GridLayout(2, 2, 10, 8));
+
+        lblUsuario.setText("Usuario *");
+        pnlUsuario.add(lblUsuario);
+        pnlUsuario.add(txtUsuario);
+
+        lblEdad.setText("Edad");
+        pnlUsuario.add(lblEdad);
+
+        spnEdad.setModel(new javax.swing.SpinnerNumberModel(18, 14, 99, 1));
+        pnlUsuario.add(spnEdad);
+
         pnlCentro.add(pnlUsuario, java.awt.BorderLayout.NORTH);
 
         pnlSuscripcion.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos de la suscripción"));
@@ -107,10 +122,14 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnGuardar;
+    private javax.swing.JLabel lblEdad;
     private javax.swing.JLabel lblObligatorio;
+    private javax.swing.JLabel lblUsuario;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlCentro;
     private javax.swing.JPanel pnlSuscripcion;
     private javax.swing.JPanel pnlUsuario;
+    private javax.swing.JSpinner spnEdad;
+    private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
 }
