@@ -47,8 +47,13 @@ public class PrimeraVentana extends javax.swing.JFrame {
         mnbAyuda = new javax.swing.JMenu();
         mniAcercaDe = new javax.swing.JMenuItem();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Primera ventana");
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
 
         lblNombre.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         lblNombre.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -170,6 +175,11 @@ public class PrimeraVentana extends javax.swing.JFrame {
         "Acerca de Nexus",
         JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_mniAcercaDeActionPerformed
+
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        // TODO add your handling code here:
+        confirmarSalida();
+    }//GEN-LAST:event_formWindowClosing
 
     /**
      * @param args the command line arguments
