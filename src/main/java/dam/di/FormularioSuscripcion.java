@@ -10,7 +10,7 @@ import javax.swing.JOptionPane;
  * @author probr
  */
 public class FormularioSuscripcion extends javax.swing.JDialog {
-    private Suscripcion suscripcion = null; // null = todavía no se ha guardado
+    private Suscripcion suscripcion = null;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormularioSuscripcion.class.getName());
 
@@ -32,7 +32,7 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
     private void avisar(String mensaje, javax.swing.JComponent campo) {
         JOptionPane.showMessageDialog(this, mensaje, "Revisa el formulario",
                 JOptionPane.WARNING_MESSAGE);
-        campo.requestFocusInWindow(); // el cursor, al campo que hay que corregir
+        campo.requestFocusInWindow();
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -91,7 +91,7 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
 
         pnlCentro.add(pnlUsuario, java.awt.BorderLayout.NORTH);
 
-        pnlSuscripcion.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos de la suscripción"));
+        pnlSuscripcion.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos de la suscripcion"));
         pnlSuscripcion.setLayout(new java.awt.GridLayout(5, 2, 10, 8));
 
         lblServicio.setText("Nombre del servicio *");
@@ -157,11 +157,10 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
-                // 1. Leer los campos
         String usuario = txtUsuario.getText().trim();
         String servicio = txtServicio.getText().trim();
         int edad = (Integer) spnEdad.getValue();
-        String textoPrecio = txtPrecio.getText().trim().replace(',', '.'); // 12,99 → 12.99
+        String textoPrecio = txtPrecio.getText().trim().replace(',', '.');
         String ciclo = (String) cmbCiclo.getSelectedItem();
         String metodo;
         if (rdbTarjeta.isSelected()) {
@@ -173,7 +172,6 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
         }
         boolean avisarRenovacion = chkAvisar.isSelected();
 
-        // 2. Obligatorios, en el orden del formulario
         if (usuario.isEmpty()) {
             avisar("Escribe el nombre de usuario para poder guardar.", txtUsuario);
             return;
@@ -187,12 +185,11 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
             return;
         }
 
-        // 3. Números escritos a mano
         double precio;
         try {
             precio = Double.parseDouble(textoPrecio);
         } catch (NumberFormatException e) {
-            avisar("El precio tiene que ser un número, por ejemplo 12,99.", txtPrecio);
+            avisar("El precio tiene que ser un numero, por ejemplo 12,99.", txtPrecio);
             return;
         }
         if (precio <= 0) {
@@ -200,7 +197,6 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
             return;
         }
 
-        // 4. Todo bien: crear el objeto y cerrar
         suscripcion = new Suscripcion(usuario, servicio, edad, precio, ciclo, metodo, avisarRenovacion);
         dispose();
     }//GEN-LAST:event_btnGuardarActionPerformed

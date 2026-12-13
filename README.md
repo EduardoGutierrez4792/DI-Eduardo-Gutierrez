@@ -18,4 +18,14 @@
 - Hecho alinear cada cosa
 
 ### Hito 2
-- Hecho: barra de menú (Archivo, Suscripciones, Ayuda) con mnemónicos y atajos, Acerca de, salir con confirmación (botón, menú y X), clase de datos Suscripcion y formulario de alta (JDialog modal) con validación. Nuevo… abre el formulario y la ventana principal cuenta las suscripciones dadas de alta.
+- Hecho el menu con Archivo, Suscripciones y Ayuda (con sus atajos)
+- Hecho el Acerca de
+- Hecho que pregunte antes de salir (boton Salir, menu y la X)
+- Hecha la clase Suscripcion con los datos de la ficha
+- Hecho el formulario para añadir una suscripcion, que avisa si falta algo o el precio esta mal
+- Nuevo... (o Ctrl+N) abre el formulario
+
+### Hito 3
+- Hecho por el camino 1 (con el formulario)
+- La ventana principal tiene una lista con las suscripciones que añado
+- Boton Borrar que avisa si no has elegido nada y pregunta antes de borrar

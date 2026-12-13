@@ -4,6 +4,7 @@
  */
 package dam.di;
 
+import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
 
 /**
@@ -12,7 +13,7 @@ import javax.swing.JOptionPane;
  */
 public class PrimeraVentana extends javax.swing.JFrame {
 
-    private java.util.List<Suscripcion> suscripciones = new java.util.ArrayList<>();
+    private DefaultListModel<Suscripcion> modelo = new DefaultListModel<>();
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PrimeraVentana.class.getName());
 
@@ -21,6 +22,7 @@ public class PrimeraVentana extends javax.swing.JFrame {
      */
     public PrimeraVentana() {
         initComponents();
+        lstSuscripciones.setModel(modelo);
         setLocationRelativeTo(null);
     }
 
@@ -35,8 +37,11 @@ public class PrimeraVentana extends javax.swing.JFrame {
 
         lblNombre = new javax.swing.JLabel();
         pnlContenido = new javax.swing.JPanel();
+        scpSuscripciones = new javax.swing.JScrollPane();
+        lstSuscripciones = new javax.swing.JList<>();
         lblContador = new javax.swing.JLabel();
         pnlBotones = new javax.swing.JPanel();
+        btnBorrar = new javax.swing.JButton();
         btnCerrarSesion = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
         mnbPrincipal = new javax.swing.JMenuBar();
@@ -65,13 +70,22 @@ public class PrimeraVentana extends javax.swing.JFrame {
 
         pnlContenido.setLayout(new java.awt.BorderLayout());
 
+        lstSuscripciones.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scpSuscripciones.setViewportView(lstSuscripciones);
+
+        pnlContenido.add(scpSuscripciones, java.awt.BorderLayout.CENTER);
+
         lblContador.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblContador.setText("Suscripciones dadas de alta: 0");
-        pnlContenido.add(lblContador, java.awt.BorderLayout.CENTER);
+        pnlContenido.add(lblContador, java.awt.BorderLayout.SOUTH);
 
         getContentPane().add(pnlContenido, java.awt.BorderLayout.CENTER);
 
         pnlBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        btnBorrar.setText("Borrar");
+        btnBorrar.addActionListener(this::btnBorrarActionPerformed);
+        pnlBotones.add(btnBorrar);
 
         btnCerrarSesion.setText("Cerrar sesion");
         btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
@@ -159,14 +173,30 @@ public class PrimeraVentana extends javax.swing.JFrame {
     }//GEN-LAST:event_mniSalirActionPerformed
 
     private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
-        FormularioSuscripcion formulario = new FormularioSuscripcion(this, true); // true = modal
-        formulario.setVisible(true); // el código espera aquí hasta que se cierre
+        FormularioSuscripcion formulario = new FormularioSuscripcion(this, true);
+        formulario.setVisible(true);
         Suscripcion suscripcion = formulario.getSuscripcion();
-        if (suscripcion != null) { // null: se ha cancelado o cerrado con la X
-            suscripciones.add(suscripcion);
-            lblContador.setText("Suscripciones dadas de alta: " + suscripciones.size());
+        if (suscripcion != null) {
+            modelo.addElement(suscripcion);
+            lblContador.setText("Suscripciones dadas de alta: " + modelo.size());
         }
     }//GEN-LAST:event_mniNuevoActionPerformed
+
+    private void btnBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarActionPerformed
+        int posicion = lstSuscripciones.getSelectedIndex();
+        if (posicion == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Elige primero en la lista la suscripcion que quieres borrar.");
+            return;
+        }
+        Suscripcion suscripcion = modelo.get(posicion);
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Seguro que quieres borrar la suscripcion de " + suscripcion.getNombreServicio() + "?",
+                "Borrar", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (respuesta == JOptionPane.YES_OPTION) {
+            modelo.remove(posicion);
+        }
+    }//GEN-LAST:event_btnBorrarActionPerformed
 
     private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
         // TODO add your handling code here:
@@ -177,8 +207,8 @@ public class PrimeraVentana extends javax.swing.JFrame {
     private void mniAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAcercaDeActionPerformed
         // TODO add your handling code here:
         JOptionPane.showMessageDialog(this,
-        "Nexus\nVersión 0.2 (Hito 2)\n\n"
-        + "Hecho por Eduardo Gutiérrez\n2.º DAM · Desarrollo de Interfaces",
+        "Nexus\nVersion 0.2 (Hito 2)\n\n"
+        + "Hecho por Eduardo Gutierrez\n2.º DAM · Desarrollo de Interfaces",
         "Acerca de Nexus",
         JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_mniAcercaDeActionPerformed
@@ -214,10 +244,12 @@ public class PrimeraVentana extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBorrar;
     private javax.swing.JButton btnCerrarSesion;
     private javax.swing.JButton btnSalir;
     private javax.swing.JLabel lblContador;
     private javax.swing.JLabel lblNombre;
+    private javax.swing.JList<Suscripcion> lstSuscripciones;
     private javax.swing.JMenu mnbAyuda;
     private javax.swing.JMenuBar mnbPrincipal;
     private javax.swing.JMenuItem mniAcercaDe;
@@ -229,5 +261,6 @@ public class PrimeraVentana extends javax.swing.JFrame {
     private javax.swing.JMenu mnuSuscripciones;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlContenido;
+    private javax.swing.JScrollPane scpSuscripciones;
     // End of variables declaration//GEN-END:variables
 }

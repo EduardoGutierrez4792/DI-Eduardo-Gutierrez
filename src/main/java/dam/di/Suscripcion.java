@@ -15,7 +15,7 @@ public class Suscripcion {
     private double precioMensual;     // 12.99
     private String cicloPago;         // Mensual / Trimestral / Semestral / Anual
     private String metodoPago;        // Tarjeta / PayPal / Bizum
-    private boolean avisarRenovacion; // sí / no
+    private boolean avisarRenovacion; // si / no
 
     public Suscripcion(String nombreUsuario, String nombreServicio, int edad, double precioMensual, String cicloPago, String metodoPago, boolean avisarRenovacion) {
         this.nombreUsuario = nombreUsuario;
@@ -85,7 +85,7 @@ public class Suscripcion {
 
     @Override
     public String toString() {
-        return "Suscripcion{" + "nombreUsuario=" + nombreUsuario + ", nombreServicio=" + nombreServicio + ", edad=" + edad + ", precioMensual=" + precioMensual + ", cicloPago=" + cicloPago + ", metodoPago=" + metodoPago + ", avisarRenovacion=" + avisarRenovacion + '}';
+        return nombreServicio + " - " + precioMensual + " euros/mes - " + cicloPago;
     }
     
 }
