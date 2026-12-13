@@ -29,6 +29,7 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        grpMetodo = new javax.swing.ButtonGroup();
         pnlCentro = new javax.swing.JPanel();
         pnlUsuario = new javax.swing.JPanel();
         lblUsuario = new javax.swing.JLabel();
@@ -36,12 +37,28 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
         lblEdad = new javax.swing.JLabel();
         spnEdad = new javax.swing.JSpinner();
         pnlSuscripcion = new javax.swing.JPanel();
+        lblServicio = new javax.swing.JLabel();
+        txtServicio = new javax.swing.JTextField();
+        lblPrecio = new javax.swing.JLabel();
+        txtPrecio = new javax.swing.JTextField();
+        lblCiclo = new javax.swing.JLabel();
+        cmbCiclo = new javax.swing.JComboBox<>();
+        lblMetodo = new javax.swing.JLabel();
+        pnlMetodo = new javax.swing.JPanel();
+        rdbTarjeta = new javax.swing.JRadioButton();
+        rdbPaypal = new javax.swing.JRadioButton();
+        rdbBizum = new javax.swing.JRadioButton();
+        lblVacio = new javax.swing.JLabel();
+        chkAvisar = new javax.swing.JCheckBox();
         lblObligatorio = new javax.swing.JLabel();
         pnlBotones = new javax.swing.JPanel();
         btnCancelar = new javax.swing.JButton();
         btnGuardar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Añadir nueva suscripcion");
+        setModal(true);
+        setResizable(false);
 
         pnlCentro.setLayout(new java.awt.BorderLayout());
 
@@ -62,6 +79,46 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
 
         pnlSuscripcion.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos de la suscripción"));
         pnlSuscripcion.setLayout(new java.awt.GridLayout(5, 2, 10, 8));
+
+        lblServicio.setText("Nombre del servicio *");
+        pnlSuscripcion.add(lblServicio);
+        pnlSuscripcion.add(txtServicio);
+
+        lblPrecio.setText("Precio mensual (€) *");
+        pnlSuscripcion.add(lblPrecio);
+        pnlSuscripcion.add(txtPrecio);
+
+        lblCiclo.setText("Ciclo de pago");
+        pnlSuscripcion.add(lblCiclo);
+
+        cmbCiclo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Mensual", "Trimestral", "Semestral", "Anual" }));
+        pnlSuscripcion.add(cmbCiclo);
+
+        lblMetodo.setText("Metodo de pago");
+        pnlSuscripcion.add(lblMetodo);
+
+        pnlMetodo.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        grpMetodo.add(rdbTarjeta);
+        rdbTarjeta.setSelected(true);
+        rdbTarjeta.setText("Tarjeta");
+        pnlMetodo.add(rdbTarjeta);
+
+        grpMetodo.add(rdbPaypal);
+        rdbPaypal.setText("Paypal");
+        pnlMetodo.add(rdbPaypal);
+
+        grpMetodo.add(rdbBizum);
+        rdbBizum.setText("Bizum");
+        pnlMetodo.add(rdbBizum);
+
+        pnlSuscripcion.add(pnlMetodo);
+        pnlSuscripcion.add(lblVacio);
+
+        chkAvisar.setSelected(true);
+        chkAvisar.setText("Avisar antes de la renovacion");
+        pnlSuscripcion.add(chkAvisar);
+
         pnlCentro.add(pnlSuscripcion, java.awt.BorderLayout.CENTER);
 
         lblObligatorio.setText("* obligatorio");
@@ -122,14 +179,28 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnGuardar;
+    private javax.swing.JCheckBox chkAvisar;
+    private javax.swing.JComboBox<String> cmbCiclo;
+    private javax.swing.ButtonGroup grpMetodo;
+    private javax.swing.JLabel lblCiclo;
     private javax.swing.JLabel lblEdad;
+    private javax.swing.JLabel lblMetodo;
     private javax.swing.JLabel lblObligatorio;
+    private javax.swing.JLabel lblPrecio;
+    private javax.swing.JLabel lblServicio;
     private javax.swing.JLabel lblUsuario;
+    private javax.swing.JLabel lblVacio;
     private javax.swing.JPanel pnlBotones;
     private javax.swing.JPanel pnlCentro;
+    private javax.swing.JPanel pnlMetodo;
     private javax.swing.JPanel pnlSuscripcion;
     private javax.swing.JPanel pnlUsuario;
+    private javax.swing.JRadioButton rdbBizum;
+    private javax.swing.JRadioButton rdbPaypal;
+    private javax.swing.JRadioButton rdbTarjeta;
     private javax.swing.JSpinner spnEdad;
+    private javax.swing.JTextField txtPrecio;
+    private javax.swing.JTextField txtServicio;
     private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
 }
