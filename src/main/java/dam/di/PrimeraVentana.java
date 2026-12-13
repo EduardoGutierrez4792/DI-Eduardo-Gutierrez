@@ -12,6 +12,8 @@ import javax.swing.JOptionPane;
  */
 public class PrimeraVentana extends javax.swing.JFrame {
 
+    private java.util.List<Suscripcion> suscripciones = new java.util.ArrayList<>();
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PrimeraVentana.class.getName());
 
     /**
@@ -33,7 +35,7 @@ public class PrimeraVentana extends javax.swing.JFrame {
 
         lblNombre = new javax.swing.JLabel();
         pnlContenido = new javax.swing.JPanel();
-        lblHito2 = new javax.swing.JLabel();
+        lblContador = new javax.swing.JLabel();
         pnlBotones = new javax.swing.JPanel();
         btnCerrarSesion = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
@@ -63,9 +65,9 @@ public class PrimeraVentana extends javax.swing.JFrame {
 
         pnlContenido.setLayout(new java.awt.BorderLayout());
 
-        lblHito2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblHito2.setText("Aqui ira la tabla de mis suscripciones, gasto mensual, limite mensual, gasto anual estimado");
-        pnlContenido.add(lblHito2, java.awt.BorderLayout.CENTER);
+        lblContador.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblContador.setText("Suscripciones dadas de alta: 0");
+        pnlContenido.add(lblContador, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(pnlContenido, java.awt.BorderLayout.CENTER);
 
@@ -157,8 +159,13 @@ public class PrimeraVentana extends javax.swing.JFrame {
     }//GEN-LAST:event_mniSalirActionPerformed
 
     private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
-        // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Disponible mas adelante");
+        FormularioSuscripcion formulario = new FormularioSuscripcion(this, true); // true = modal
+        formulario.setVisible(true); // el código espera aquí hasta que se cierre
+        Suscripcion suscripcion = formulario.getSuscripcion();
+        if (suscripcion != null) { // null: se ha cancelado o cerrado con la X
+            suscripciones.add(suscripcion);
+            lblContador.setText("Suscripciones dadas de alta: " + suscripciones.size());
+        }
     }//GEN-LAST:event_mniNuevoActionPerformed
 
     private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
@@ -209,7 +216,7 @@ public class PrimeraVentana extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCerrarSesion;
     private javax.swing.JButton btnSalir;
-    private javax.swing.JLabel lblHito2;
+    private javax.swing.JLabel lblContador;
     private javax.swing.JLabel lblNombre;
     private javax.swing.JMenu mnbAyuda;
     private javax.swing.JMenuBar mnbPrincipal;

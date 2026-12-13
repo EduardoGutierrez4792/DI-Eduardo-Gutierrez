@@ -18,4 +18,4 @@
 - Hecho alinear cada cosa
 
 ### Hito 2
-- Comienzo a añadir el menu y los menuitems
+- Hecho: barra de menú (Archivo, Suscripciones, Ayuda) con mnemónicos y atajos, Acerca de, salir con confirmación (botón, menú y X), clase de datos Suscripcion y formulario de alta (JDialog modal) con validación. Nuevo… abre el formulario y la ventana principal cuenta las suscripciones dadas de alta.

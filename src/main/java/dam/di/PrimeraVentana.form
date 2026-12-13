@@ -135,10 +135,10 @@
 
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout"/>
       <SubComponents>
-        <Component class="javax.swing.JLabel" name="lblHito2">
+        <Component class="javax.swing.JLabel" name="lblContador">
           <Properties>
             <Property name="horizontalAlignment" type="int" value="0"/>
-            <Property name="text" type="java.lang.String" value="Aqui ira la tabla de mis suscripciones, gasto mensual, limite mensual, gasto anual estimado"/>
+            <Property name="text" type="java.lang.String" value="Suscripciones dadas de alta: 0"/>
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
