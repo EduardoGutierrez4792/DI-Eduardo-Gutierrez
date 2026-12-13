@@ -3,23 +3,37 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package dam.di;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author probr
  */
 public class FormularioSuscripcion extends javax.swing.JDialog {
-    
+    private Suscripcion suscripcion = null; // null = todavía no se ha guardado
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormularioSuscripcion.class.getName());
 
     /**
      * Creates new form FormularioSuscripcion
      */
     public FormularioSuscripcion(java.awt.Frame parent, boolean modal) {
+
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(parent);
+        getRootPane().setDefaultButton(btnGuardar);
     }
-
+    
+    public Suscripcion getSuscripcion() {
+        return suscripcion;
+    }
+    
+    private void avisar(String mensaje, javax.swing.JComponent campo) {
+        JOptionPane.showMessageDialog(this, mensaje, "Revisa el formulario",
+                JOptionPane.WARNING_MESSAGE);
+        campo.requestFocusInWindow(); // el cursor, al campo que hay que corregir
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -129,15 +143,72 @@ public class FormularioSuscripcion extends javax.swing.JDialog {
         pnlBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
 
         btnCancelar.setText("Cancelar");
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
         pnlBotones.add(btnCancelar);
 
         btnGuardar.setText("Guardar");
+        btnGuardar.addActionListener(this::btnGuardarActionPerformed);
         pnlBotones.add(btnGuardar);
 
         getContentPane().add(pnlBotones, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+                // 1. Leer los campos
+        String usuario = txtUsuario.getText().trim();
+        String servicio = txtServicio.getText().trim();
+        int edad = (Integer) spnEdad.getValue();
+        String textoPrecio = txtPrecio.getText().trim().replace(',', '.'); // 12,99 → 12.99
+        String ciclo = (String) cmbCiclo.getSelectedItem();
+        String metodo;
+        if (rdbTarjeta.isSelected()) {
+            metodo = "Tarjeta";
+        } else if (rdbPaypal.isSelected()) {
+            metodo = "PayPal";
+        } else {
+            metodo = "Bizum";
+        }
+        boolean avisarRenovacion = chkAvisar.isSelected();
+
+        // 2. Obligatorios, en el orden del formulario
+        if (usuario.isEmpty()) {
+            avisar("Escribe el nombre de usuario para poder guardar.", txtUsuario);
+            return;
+        }
+        if (servicio.isEmpty()) {
+            avisar("Escribe el nombre del servicio para poder guardar.", txtServicio);
+            return;
+        }
+        if (textoPrecio.isEmpty()) {
+            avisar("Escribe el precio mensual para poder guardar.", txtPrecio);
+            return;
+        }
+
+        // 3. Números escritos a mano
+        double precio;
+        try {
+            precio = Double.parseDouble(textoPrecio);
+        } catch (NumberFormatException e) {
+            avisar("El precio tiene que ser un número, por ejemplo 12,99.", txtPrecio);
+            return;
+        }
+        if (precio <= 0) {
+            avisar("El precio tiene que ser mayor que 0.", txtPrecio);
+            return;
+        }
+
+        // 4. Todo bien: crear el objeto y cerrar
+        suscripcion = new Suscripcion(usuario, servicio, edad, precio, ciclo, metodo, avisarRenovacion);
+        dispose();
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
      * @param args the command line arguments
